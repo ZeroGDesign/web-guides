@@ -2,16 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Assembly guide</title>
-  <script type="module" crossorigin src="./assets/index-D6jSvRMz.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-ZrS6hH4r.css">
+  <script type="module" crossorigin src="./assets/index-3Jt6wUw3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BdYlOwVO.css">
 </head>
 <body>
   <section class="home" id="home" hidden>
     <div class="home-head">
       <h1>Assembly guides</h1>
-      <p>Pick a guide. Every step plays as a 3D animation: turn, zoom and pan the model with your mouse.</p>
+      <p>Pick a guide. Every step plays as a 3D animation: turn, zoom and pan the model with your mouse or your fingers.</p>
     </div>
     <div class="home-cards" id="home-cards"></div>
   </section>
@@ -26,7 +31,8 @@
     <button class="help-open" id="help-open" title="How to use this guide (H)">How to use</button>
   </header>
   <main>
-    <aside class="panel">
+    <aside class="panel" id="panel">
+      <div class="sheet-handle" id="sheet-handle" aria-label="Show more text" role="button" tabindex="0"></div>
       <div class="mode-tag" id="mode-tag"></div>
       <p class="intro" id="section-intro"></p>
       <div class="repeat" id="section-repeat" hidden></div>
