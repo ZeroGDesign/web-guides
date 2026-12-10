@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assembly guide</title>
+  <script type="module" crossorigin src="./assets/index-BzKp1EQO.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DLzfxcWE.css">
+</head>
+<body>
+  <header class="top">
+    <span class="guide-title" id="guide-title"></span>
+    <label class="section-pick" title="Contents">
+      <span class="letter" id="section-letter"></span>
+      <select id="section-select" aria-label="Section"></select>
+    </label>
+  </header>
+  <main>
+    <aside class="panel">
+      <p class="intro" id="section-intro"></p>
+      <div class="repeat" id="section-repeat" hidden></div>
+      <details class="bom" id="section-bom-box"><summary>Parts for this section</summary><div class="uses" id="section-bom"></div></details>
+      <ol class="step-list" id="step-list"></ol>
+      <article class="step" id="step">
+        <div class="step-head"><span class="step-n" id="step-n"></span><h2 id="step-title"></h2></div>
+        <p class="step-text" id="step-text"></p>
+        <div class="caution" id="step-caution" hidden></div>
+        <div class="uses" id="step-uses"></div>
+        <div class="choices" id="step-choices" hidden></div>
+        <div class="stage" id="stage"></div>
+      </article>
+    </aside>
+    <section class="view" id="view">
+      <div class="loading" id="loading">Loading parts...</div>
+      <div class="hint">Drag to rotate &middot; scroll to zoom &middot; right-drag to pan</div>
+      <nav class="controls">
+        <div class="progress" id="progress" role="slider" aria-label="Progress" tabindex="0"></div>
+        <div class="buttons">
+          <button id="btn-back" title="Back (Left arrow)">&#9664;&#9664; Back</button>
+          <button id="btn-play" class="primary" title="Play / Pause (Space)">Play</button>
+          <button id="btn-next" title="Next (Right arrow)">Next &#9654;&#9654;</button>
+          <span class="counter" id="counter"></span>
+          <label class="speed" title="Speed">Speed
+            <select id="speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+          </label>
+          <button id="btn-view" title="Back to the step's view (V)">Reset view</button>
+        </div>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
