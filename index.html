@@ -9,8 +9,8 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Assembly guide</title>
-  <script type="module" crossorigin src="./assets/index-3Jt6wUw3.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BdYlOwVO.css">
+  <script type="module" crossorigin src="./assets/index-BizA77zq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D0iLQ0hJ.css">
 </head>
 <body>
   <section class="home" id="home" hidden>
@@ -28,16 +28,12 @@
       <span class="letter" id="section-letter"></span>
       <select id="section-select" aria-label="Section"></select>
     </label>
-    <button class="help-open" id="help-open" title="How to use this guide (H)">How to use</button>
+    <button class="help-open" id="help-open" data-tip="How to use this guide" data-key="H">How to use</button>
   </header>
   <main>
     <aside class="panel" id="panel">
       <div class="sheet-handle" id="sheet-handle" aria-label="Show more text" role="button" tabindex="0"></div>
       <div class="mode-tag" id="mode-tag"></div>
-      <p class="intro" id="section-intro"></p>
-      <div class="repeat" id="section-repeat" hidden></div>
-      <details class="bom" id="section-bom-box"><summary>Parts for this section</summary><div class="uses" id="section-bom"></div></details>
-      <ol class="step-list" id="step-list"></ol>
       <article class="step" id="step">
         <div class="step-head"><span class="step-n" id="step-n"></span><h2 id="step-title"></h2></div>
         <p class="step-text" id="step-text"></p>
@@ -47,11 +43,24 @@
         <div class="choices" id="step-choices" hidden></div>
         <div class="stage" id="stage"></div>
       </article>
+      <div class="list-head"><span>Steps in this section</span><span class="list-count" id="list-count"></span></div>
+      <ol class="step-list" id="step-list"></ol>
+      <details class="about" id="section-about">
+        <summary>About this section</summary>
+        <p class="intro" id="section-intro"></p>
+        <div class="repeat" id="section-repeat" hidden></div>
+        <div class="bom" id="section-bom-box"><div class="bom-head">Parts for this section</div><div class="uses" id="section-bom"></div></div>
+      </details>
+      <div class="saved" id="saved"></div>
     </aside>
     <section class="view" id="view">
       <div class="loading" id="loading">Loading parts...</div>
       <div class="labels" id="labels"></div>
-      <div class="mode-banner" id="mode-banner"></div>
+      <div class="view-top">
+        <div class="mode-banner" id="mode-banner"></div>
+        <div class="copies" id="copies" hidden><b id="copies-n"></b><span id="copies-text"></span></div>
+          <div class="hint">Drag to rotate &middot; scroll to zoom &middot; right-drag to pan &middot; point at a part for its name</div>
+      </div>
       <div class="start-build" id="start-build" hidden>
         <div class="start-card">
           <div class="start-kicker">The build starts here</div>
@@ -60,7 +69,6 @@
           <button id="start-go">Let's build</button>
         </div>
       </div>
-      <div class="copies" id="copies" hidden><b id="copies-n"></b><span id="copies-text"></span></div>
       <div class="start-build repeat-card" id="repeat-card" hidden>
         <div class="start-card">
           <div class="start-kicker" id="repeat-kicker"></div>
@@ -69,18 +77,27 @@
           <button id="repeat-again"></button>
         </div>
       </div>
-      <div class="hint">Drag to rotate &middot; scroll to zoom &middot; right-drag to pan</div>
+      <div class="view-tools">
+        <button id="btn-full" data-tip="Full screen" data-key="F" aria-label="Full screen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="enter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="leave" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+        <button id="btn-panel" data-tip="Hide the text" data-key="P" aria-label="Hide the text"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/><path class="fill" d="M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4z" fill="currentColor" stroke="none"/></svg></button>
+      </div>
+      <div class="welcome" id="welcome" hidden>
+        <span id="welcome-text"></span>
+        <button id="welcome-ok">Continue</button>
+        <button id="welcome-restart" class="link">Go to the first step</button>
+      </div>
+      <div class="part-tip" id="part-tip" hidden></div>
       <nav class="controls">
         <div class="progress" id="progress" role="slider" aria-label="Progress" tabindex="0"></div>
         <div class="buttons">
-          <button id="btn-back" title="Back (Left arrow)">&#9664;&#9664; Back</button>
-          <button id="btn-play" class="primary" title="Play / Pause (Space)">Play</button>
-          <button id="btn-next" title="Next (Right arrow)">Next &#9654;&#9654;</button>
+          <button id="btn-back" data-tip="One step back" data-key="&larr;">&#9664;&#9664; Back</button>
+          <button id="btn-play" class="primary" data-tip="Play / pause" data-key="Space">Play</button>
+          <button id="btn-next" data-tip="Next step" data-key="&rarr;">Next &#9654;&#9654;</button>
           <span class="counter" id="counter"></span>
-          <label class="speed" title="Speed">Speed
+          <label class="speed" data-tip="Animation speed">Speed
             <select id="speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
           </label>
-          <button id="btn-view" title="Back to the step's view (V)">Reset view</button>
+          <button id="btn-view" data-tip="Back to the step's view" data-key="V">Reset view</button>
         </div>
       </nav>
     </section>
@@ -100,6 +117,7 @@
         <button class="tour-next" id="tour-next">Next</button>
       </div>
     </div>
-  </div>
+  </div>
+  <div class="tip" id="tip" hidden></div>
 </body>
 </html>
