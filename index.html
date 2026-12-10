@@ -4,19 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Assembly guide</title>
-  <script type="module" crossorigin src="./assets/index-BzKp1EQO.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DLzfxcWE.css">
+  <script type="module" crossorigin src="./assets/index-Dq9N3WW0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Debf2eCQ.css">
 </head>
 <body>
+  <section class="home" id="home" hidden>
+    <div class="home-head">
+      <h1>Assembly guides</h1>
+      <p>Pick a guide. Every step plays as a 3D animation: turn, zoom and pan the model with your mouse.</p>
+    </div>
+    <div class="home-cards" id="home-cards"></div>
+  </section>
   <header class="top">
+    <a class="home-link" id="home-link" href="./" title="All guides" hidden>&#8962; All guides</a>
     <span class="guide-title" id="guide-title"></span>
+    <select class="guide-pick" id="guide-select" title="Guide" hidden></select>
     <label class="section-pick" title="Contents">
       <span class="letter" id="section-letter"></span>
       <select id="section-select" aria-label="Section"></select>
     </label>
+    <button class="help-open" id="help-open" title="How to use this guide (H)">How to use</button>
   </header>
   <main>
     <aside class="panel">
+      <div class="mode-tag" id="mode-tag"></div>
       <p class="intro" id="section-intro"></p>
       <div class="repeat" id="section-repeat" hidden></div>
       <details class="bom" id="section-bom-box"><summary>Parts for this section</summary><div class="uses" id="section-bom"></div></details>
@@ -25,6 +36,7 @@
         <div class="step-head"><span class="step-n" id="step-n"></span><h2 id="step-title"></h2></div>
         <p class="step-text" id="step-text"></p>
         <div class="caution" id="step-caution" hidden></div>
+        <dl class="parts-list" id="step-list-parts" hidden></dl>
         <div class="uses" id="step-uses"></div>
         <div class="choices" id="step-choices" hidden></div>
         <div class="stage" id="stage"></div>
@@ -32,6 +44,16 @@
     </aside>
     <section class="view" id="view">
       <div class="loading" id="loading">Loading parts...</div>
+      <div class="labels" id="labels"></div>
+      <div class="mode-banner" id="mode-banner"></div>
+      <div class="start-build" id="start-build" hidden>
+        <div class="start-card">
+          <div class="start-kicker">The build starts here</div>
+          <h2 id="start-title"></h2>
+          <p id="start-text"></p>
+          <button id="start-go">Let's build</button>
+        </div>
+      </div>
       <div class="hint">Drag to rotate &middot; scroll to zoom &middot; right-drag to pan</div>
       <nav class="controls">
         <div class="progress" id="progress" role="slider" aria-label="Progress" tabindex="0"></div>
@@ -47,6 +69,22 @@
         </div>
       </nav>
     </section>
-  </main>
+  </main>
+  <!-- how to use this guide: a tour on the real page (src/tour.js) -->
+  <div class="tour" id="tour" hidden>
+    <div class="tour-spot" id="tour-spot"></div>
+    <div class="tour-cursor" id="tour-cursor" hidden><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 2 L4 20 L9 15 L12.5 22 L15.5 20.5 L12 13.5 L19 13.5 Z" fill="#fff" stroke="#1f2024" stroke-width="1.6" stroke-linejoin="round"/></svg><span></span></div>
+    <div class="tour-bubble" id="tour-bubble" role="dialog" aria-labelledby="tour-title">
+      <div class="tour-n" id="tour-n"></div>
+      <h2 id="tour-title"></h2>
+      <p id="tour-text"></p>
+      <div class="tour-buttons">
+        <button class="tour-skip" id="tour-skip">Skip the tour</button>
+        <span></span>
+        <button id="tour-back">Back</button>
+        <button class="tour-next" id="tour-next">Next</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

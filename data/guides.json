@@ -1,0 +1,18 @@
+[
+ {
+  "guide": "fraks-v2",
+  "title": "Fraks Flexarm v2",
+  "summary": "A spring balanced arm for your bench that keeps a soldering iron level wherever you move it. Printed parts, four 1515 extrusions and M3/M5 hardware.",
+  "hero": "data/fraks-v2/hero.webp",
+  "sections": 15,
+  "steps": 40
+ },
+ {
+  "guide": "nebula-255",
+  "title": "ZeroG Nebula 255 frame",
+  "summary": "The aluminium frame of the ZeroG Nebula 255: extrusions joined by blind joints and T-nut joints, built square on a flat table.",
+  "hero": "data/nebula-255/hero.webp",
+  "sections": 8,
+  "steps": 16
+ }
+]
