@@ -9,12 +9,13 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Assembly guide</title>
-  <script type="module" crossorigin src="./assets/index-BGm9PXJM.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BvHCftSJ.css">
+  <script type="module" crossorigin src="./assets/index-mMsEL-Y0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-FSPHTvo0.css">
 </head>
 <body>
   <!-- drawn icons: the contents menu, the sub-steps, the home page -->
   <svg class="sprite" width="0" height="0" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9v10.2c0 .4.4.8.8.8H10v-5.5h4V20h3.2c.4 0 .8-.4.8-.8V9"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4.2 4.2 8.8-9.2"/></symbol>
@@ -28,7 +29,7 @@
     <div class="home-cards" id="home-cards"></div>
   </section>
   <header class="top">
-    <a class="home-link" id="home-link" href="./" title="All guides" hidden>&#8962; All guides</a>
+    <a class="home-link" id="home-link" href="./" title="All guides" aria-label="All guides" hidden><svg class="i"><use href="#i-home"/></svg><span>All guides</span></a>
     <span class="guide-title" id="guide-title"></span>
     <select class="guide-pick" id="guide-select" title="Guide" hidden></select>
     <label class="section-pick" title="Contents">
