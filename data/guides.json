@@ -1,1 +1,53 @@
-[{"guide":"fraks-v2","title":"Fraks Flexarm v2","summary":"A spring balanced arm for your bench that keeps a soldering iron level wherever you move it. Printed parts, four 1515 extrusions and M3/M5 hardware.","hero":"data/fraks-v2/hero.webp","sections":15,"steps":40,"facts":{"parts":{"printed":22,"extrusions":4,"hardware":87,"other":6},"tools":"Soldering iron, hex keys, screwdriver, glue"}},{"guide":"nebula-255","title":"ZeroG Nebula 255 frame","summary":"The ZeroG Nebula 255 3D printer frame: 22 extrusions joined with blind joints and T-nuts, built square on a flat table.","hero":"data/nebula-255/hero.webp","sections":8,"steps":16,"facts":{"parts":{"printed":0,"extrusions":22,"hardware":50,"other":0},"tools":"3mm hex key, 1-2-3 block, tape measure"}}]
+[
+ {
+  "guide": "fraks-v2",
+  "title": "Fraks Flexarm v2",
+  "summary": "A spring balanced arm for your bench that keeps a soldering iron level wherever you move it. Printed parts, four 1515 extrusions and M3/M5 hardware.",
+  "hero": "data/fraks-v2/hero.webp",
+  "sections": 15,
+  "steps": 40,
+  "facts": {
+   "parts": {
+    "printed": 22,
+    "extrusions": 4,
+    "hardware": 87,
+    "other": 6
+   },
+   "tools": "Soldering iron, hex keys, screwdriver, glue"
+  }
+ },
+ {
+  "guide": "nebula-255",
+  "title": "ZeroG Nebula 255 frame",
+  "summary": "The ZeroG Nebula 255 3D printer frame: 22 extrusions joined with blind joints and T-nuts, built square on a flat table.",
+  "hero": "data/nebula-255/hero.webp",
+  "sections": 8,
+  "steps": 16,
+  "facts": {
+   "parts": {
+    "printed": 0,
+    "extrusions": 22,
+    "hardware": 50,
+    "other": 0
+   },
+   "tools": "3mm hex key, 1-2-3 block, tape measure"
+  }
+ },
+ {
+  "guide": "nebula-370",
+  "title": "ZeroG Nebula 370 frame",
+  "summary": "The ZeroG Nebula 370 3D printer frame: 22 extrusions joined with blind joints and T-nuts, built square on a flat table.",
+  "hero": "data/nebula-370/hero.webp",
+  "sections": 8,
+  "steps": 16,
+  "facts": {
+   "parts": {
+    "printed": 0,
+    "extrusions": 22,
+    "hardware": 50,
+    "other": 0
+   },
+   "tools": "3mm hex key, 1-2-3 block, tape measure"
+  }
+ }
+]
