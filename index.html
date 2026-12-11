@@ -9,29 +9,17 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Assembly guide</title>
-  <script type="module" crossorigin src="./assets/index-Gagks8Xp.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DO5IO2BM.css">
+  <script type="module" crossorigin src="./assets/index-Clnf2V59.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B4REnHv3.css">
 </head>
 <body>
-  <!-- the drawn icons (one set for every button: no typed arrows) -->
+  <!-- drawn icons: the contents menu, the sub-steps, the home page -->
   <svg class="sprite" width="0" height="0" aria-hidden="true">
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.2 12 4.2l8.5 7"/><path d="M6 9.8v9.7h4.2v-5.2h3.6v5.2H18V9.8"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
-    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.3v13.4a.8.8 0 0 0 1.2.7l10.6-6.7a.8.8 0 0 0 0-1.4L9.2 4.6A.8.8 0 0 0 8 5.3z" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.8" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.7" y="5" width="3.8" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2.2-2.5 3.9"/><path d="M12 17.2v.1"/></symbol>
-    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/></symbol>
-    <symbol id="i-unfull" viewBox="0 0 24 24"><path d="M9 4.5V9H4.5M19.5 9H15V4.5M15 19.5V15h4.5M4.5 15H9v4.5"/></symbol>
-    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M14.5 4.5v15"/></symbol>
-    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.8 12.5a7.3 7.3 0 1 0 2.3-5.6"/><path d="M4.6 4.8v4h4"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
-    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4.2 4.2 8.8-9.2"/></symbol>
-    <symbol id="i-key" viewBox="0 0 24 24"><path d="M8 3.5v12a4.5 4.5 0 0 0 4.5 4.5h8"/><path d="M6.3 3.5h3.4M18.5 18.3v3.4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.3v13.4a.8.8 0 0 0 1.2.7l10.6-6.7a.8.8 0 0 0 0-1.4L9.2 4.6A.8.8 0 0 0 8 5.3z" fill="currentColor" stroke="none"/></symbol>
   </svg>
-
   <section class="home" id="home" hidden>
     <div class="home-head">
       <h1>Assembly guides</h1>
@@ -39,35 +27,25 @@
     </div>
     <div class="home-cards" id="home-cards"></div>
   </section>
-
-  <!-- where am I: the guide, its section (the contents menu), the build banner, how far the build is -->
-  <header class="top" id="top">
-    <a class="home-link icon-btn" id="home-link" href="./" data-tip="All guides" aria-label="All guides" hidden><svg class="i"><use href="#i-home"/></svg></a>
+  <header class="top">
+    <a class="home-link" id="home-link" href="./" title="All guides" hidden>&#8962; All guides</a>
     <span class="guide-title" id="guide-title"></span>
-    <svg class="i crumb" aria-hidden="true"><use href="#i-right"/></svg>
-    <button class="contents-open" id="contents-open" aria-haspopup="dialog" aria-expanded="false" data-tip="Every section and step" data-key="C">
-      <span class="letter" id="contents-letter"></span><span class="contents-title" id="contents-title"></span><svg class="i"><use href="#i-down"/></svg>
-    </button>
+    <select class="guide-pick" id="guide-select" title="Guide" hidden></select>
     <label class="section-pick" title="Contents">
       <span class="letter" id="section-letter"></span>
       <select id="section-select" aria-label="Section"></select>
     </label>
-    <div class="top-mode" id="top-mode"></div>
-    <div class="top-end">
-      <div class="top-progress" id="top-progress" data-tip="Build steps you have ticked off"><span id="top-progress-text"></span><i><b id="top-progress-fill"></b></i></div>
-      <button class="help-open icon-btn" id="help-open" data-tip="How to use this guide" data-key="H" aria-label="How to use this guide"><svg class="i"><use href="#i-help"/></svg></button>
-      <button class="icon-btn" id="btn-panel" data-tip="Hide the text" data-key="P" aria-label="Hide the text"><svg class="i"><use href="#i-panel"/></svg></button>
-      <button class="icon-btn" id="btn-full" data-tip="Full screen" data-key="F" aria-label="Full screen"><svg class="i enter"><use href="#i-full"/></svg><svg class="i leave"><use href="#i-unfull"/></svg></button>
-    </div>
+    <!-- desktop: the section opens the contents (every section and step, with the ticks); phones keep the picker -->
+    <button class="contents-open" id="contents-open" aria-haspopup="dialog" aria-expanded="false" data-tip="Every section and step" data-key="C">
+      <span class="letter" id="contents-letter"></span><span class="contents-title" id="contents-title"></span><svg class="i"><use href="#i-down"/></svg>
+    </button>
+    <button class="help-open" id="help-open" data-tip="How to use this guide" data-key="H">How to use</button>
   </header>
-
-  <!-- the contents: every section and its steps, with the reader's ticks (desktop; phones use the section picker) -->
   <div class="contents" id="contents" role="dialog" aria-label="Contents" hidden>
     <div class="contents-head"><b>Contents</b><span id="contents-count"></span><i><b id="contents-fill"></b></i></div>
     <ol class="contents-list" id="contents-list"></ol>
   </div>
-
-  <main id="main">
+  <main>
     <aside class="panel" id="panel">
       <div class="sheet-handle" id="sheet-handle" aria-label="Show more text" role="button" tabindex="0"></div>
       <div class="mode-tag" id="mode-tag"></div>
@@ -77,11 +55,7 @@
         <div class="caution" id="step-caution" hidden></div>
         <dl class="parts-list" id="step-list-parts" hidden></dl>
         <ol class="substeps" id="substeps" hidden></ol>
-        <div class="need" id="need">
-          <div class="need-head">You need</div>
-          <div class="uses" id="step-uses"></div>
-          <div class="tools" id="step-tools" hidden><svg class="i"><use href="#i-key"/></svg><span id="step-tools-text"></span></div>
-        </div>
+        <div class="uses" id="step-uses"></div>
         <div class="choices" id="step-choices" hidden></div>
         <div class="stage" id="stage"></div>
       </article>
@@ -98,9 +72,10 @@
     <section class="view" id="view">
       <div class="loading" id="loading">Loading parts...</div>
       <div class="labels" id="labels"></div>
-      <div class="view-top" id="view-top">
+      <div class="view-top">
         <div class="mode-banner" id="mode-banner"></div>
         <div class="copies" id="copies" hidden><b id="copies-n"></b><span id="copies-text"></span></div>
+          <div class="hint">Drag to rotate &middot; scroll to zoom &middot; right-drag to pan &middot; point at a part for its name</div>
       </div>
       <div class="start-build" id="start-build" hidden>
         <div class="start-card">
@@ -118,36 +93,31 @@
           <button id="repeat-again"></button>
         </div>
       </div>
-      <!-- the camera: zoom, and back to the step's view (phones keep that one in the control bar) -->
-      <div class="cam-tools" id="cam-tools">
-        <button class="icon-btn" id="btn-zoom-in" data-tip="Zoom in" data-key="+" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button>
-        <button class="icon-btn" id="btn-zoom-out" data-tip="Zoom out" data-key="&minus;" aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button>
-        <button class="icon-btn" id="btn-view" data-tip="Back to the step's view" data-key="V" aria-label="Back to the step's view"><svg class="i"><use href="#i-reset"/></svg></button>
+      <div class="view-tools">
+        <button id="btn-full" data-tip="Full screen" data-key="F" aria-label="Full screen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="enter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="leave" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+        <button id="btn-panel" data-tip="Hide the text" data-key="P" aria-label="Hide the text"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/><path class="fill" d="M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4z" fill="currentColor" stroke="none"/></svg></button>
       </div>
-      <div class="hint" id="hint">Drag to turn &middot; scroll to zoom &middot; right-drag to move &middot; double-click a part to turn around it</div>
       <div class="welcome" id="welcome" hidden>
         <span id="welcome-text"></span>
         <button id="welcome-ok">Continue</button>
         <button id="welcome-restart" class="link">Go to the first step</button>
       </div>
       <div class="part-tip" id="part-tip" hidden></div>
-    </section>
-    <!-- one bar under the model and the text: play and the step bar (left), back and next (right) -->
-    <nav class="controls" id="controls">
-      <div class="player">
-        <button id="btn-play" class="play" data-state="play" data-tip="Play / pause" data-key="Space" aria-label="Play"><svg class="i i-play"><use href="#i-play"/></svg><svg class="i i-pause"><use href="#i-pause"/></svg></button>
+      <nav class="controls">
         <div class="progress" id="progress" role="slider" aria-label="Progress" tabindex="0"></div>
-        <div class="speed" id="speed" role="group" aria-label="Animation speed" data-tip="Animation speed">
-          <button data-v="0.5">0.5&times;</button><button data-v="1" class="on">1&times;</button><button data-v="2">2&times;</button>
+        <div class="buttons">
+          <button id="btn-back" data-tip="One step back" data-key="&larr;">&#9664;&#9664; Back</button>
+          <button id="btn-play" class="primary" data-tip="Play / pause" data-key="Space">Play</button>
+          <button id="btn-next" data-tip="Next step" data-key="&rarr;">Next &#9654;&#9654;</button>
+          <span class="counter" id="counter"></span>
+          <label class="speed" data-tip="Animation speed">Speed
+            <select id="speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+          </label>
+          <button id="btn-view" data-tip="Back to the step's view" data-key="V">Reset view</button>
         </div>
-      </div>
-      <div class="stepnav" id="stepnav">
-        <button id="btn-back" class="back" data-tip="One step back" data-key="&larr;" aria-label="Back"><svg class="i"><use href="#i-left"/></svg><span class="lbl">Back</span></button>
-        <button id="btn-next" class="next" data-tip="Next step" data-key="&rarr;" aria-label="Next"><span class="lbl"><b id="next-word">Next</b><small id="next-name"></small></span><svg class="i"><use href="#i-right"/></svg></button>
-      </div>
-    </nav>
+      </nav>
+    </section>
   </main>
-
   <!-- how to use this guide: a tour on the real page (src/tour.js) -->
   <div class="tour" id="tour" hidden>
     <div class="tour-spot" id="tour-spot"></div>
