@@ -5,16 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" href="./icon-192.png" />
+  <link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="icon" href="./zerog.svg" sizes="any" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Assembly guide</title>
-  <script type="module" crossorigin src="./assets/index-LfvCLoK3.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cuv3Fz1E.css">
+  <script type="module" crossorigin src="./assets/index-Bd5THVNm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-XcTOMP1H.css">
 </head>
 <body>
   <!-- drawn icons: the contents menu, the sub-steps, the home page -->
   <svg class="sprite" width="0" height="0" aria-hidden="true">
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1 7"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9v10.2c0 .4.4.8.8.8H10v-5.5h4V20h3.2c.4 0 .8-.4.8-.8V9"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
@@ -24,8 +27,14 @@
   </svg>
   <section class="home" id="home" hidden>
     <div class="home-head">
-      <h1>Assembly guides</h1>
-      <p>Pick a guide. Every step plays as a 3D animation: turn, zoom and pan the model with your mouse or your fingers.</p>
+      <div class="home-brand">
+        <img src="./zerog.svg" alt="ZeroG" width="60" height="60">
+        <div>
+          <div class="home-eyebrow">3D assembly guides</div>
+          <h1>Choose your build</h1>
+        </div>
+      </div>
+      <p>Rotate the model, replay each step and pick up where you left off in this browser.</p>
     </div>
     <div class="home-cards" id="home-cards"></div>
   </section>
@@ -41,22 +50,29 @@
     <button class="contents-open" id="contents-open" aria-haspopup="dialog" aria-expanded="false" data-tip="Every section and step" data-key="C">
       <span class="letter" id="contents-letter"></span><span class="contents-title" id="contents-title"></span><svg class="i"><use href="#i-down"/></svg>
     </button>
-    <button class="share-open" id="share-open" data-tip="Share your progress (a picture for Discord)" data-key="S" aria-label="Share your progress"><svg class="i"><use href="#i-share"/></svg><span>Share progress</span></button>
+    <div class="build-meter"><span id="build-count"></span><progress id="build-progress" aria-label="Build steps completed" value="0" max="1"></progress></div>
+    <button class="share-open" id="share-open" data-tip="Share your progress (a picture for Discord)" data-key="S" aria-label="Share your progress"><svg class="i"><use href="#i-share"/></svg><span>Share</span></button>
     <button class="help-open" id="help-open" data-tip="How to use this guide" data-key="H">How to use</button>
   </header>
-  <div class="share" id="share" role="dialog" aria-labelledby="share-title" hidden>
+  <dialog class="share" id="share" aria-labelledby="share-title">
     <div class="share-box">
-      <h2 id="share-title">Share your progress</h2>
-      <img id="share-img" alt="Your progress as a picture">
-      <p>Copy the picture, then paste it into a Discord message.</p>
-      <div class="share-buttons">
-        <button id="share-copy" class="primary">Copy picture</button>
-        <button id="share-save">Download</button>
-        <button id="share-close">Close</button>
+      <header class="share-head">
+        <h2 id="share-title">Share build progress</h2>
+        <button id="share-close" type="button" aria-label="Close share dialog">×</button>
+      </header>
+      <div class="share-preview">
+        <img id="share-img" alt="Preview of your build progress card" hidden>
+        <span id="share-loading">Preparing preview…</span>
       </div>
+      <div class="share-buttons">
+        <button id="share-copy" class="primary" type="button" disabled>Copy image</button>
+        <a id="share-save" aria-disabled="true">Download PNG</a>
+        <button id="share-link" type="button">Copy step link</button>
+      </div>
+      <p class="share-help">Paste the image into Discord or attach the PNG.</p>
       <p class="share-note" id="share-note" aria-live="polite"></p>
     </div>
-  </div>
+  </dialog>
   <div class="contents" id="contents" role="dialog" aria-label="Contents" hidden>
     <div class="contents-head"><b>Contents</b><span id="contents-count"></span><i><b id="contents-fill"></b></i></div>
     <ol class="contents-list" id="contents-list"></ol>
@@ -71,11 +87,12 @@
         <div class="caution" id="step-caution" hidden></div>
         <dl class="parts-list" id="step-list-parts" hidden></dl>
         <ol class="substeps" id="substeps" hidden></ol>
+        <div class="needs-title" id="needs-title">Parts and tools</div>
         <div class="uses" id="step-uses"></div>
         <div class="choices" id="step-choices" hidden></div>
         <div class="stage" id="stage"></div>
       </article>
-      <div class="list-head"><span>Steps in this section</span><span class="list-count" id="list-count"></span></div>
+      <button type="button" class="list-head" id="list-toggle" aria-controls="step-list" aria-expanded="true"><span>Section steps</span><span class="list-count" id="list-count"></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>
       <ol class="step-list" id="step-list"></ol>
       <details class="about" id="section-about">
         <summary>About this section</summary>
@@ -86,7 +103,7 @@
       <div class="saved" id="saved"></div>
     </aside>
     <section class="view" id="view">
-      <div class="loading" id="loading">Loading parts...</div>
+      <div class="loading" id="loading" role="status" aria-live="polite" aria-atomic="true">Loading parts...</div>
       <div class="labels" id="labels"></div>
       <div class="view-top">
         <div class="mode-banner" id="mode-banner"></div>
@@ -123,15 +140,14 @@
       <nav class="controls">
         <div class="progress" id="progress" role="slider" aria-label="Progress" tabindex="0"></div>
         <div class="buttons">
-          <button id="btn-back" data-tip="One step back" data-key="&larr;">&#9664;&#9664; Back</button>
-          <button id="btn-play" class="primary" data-tip="Play / pause" data-key="Space">Play</button>
-          <button id="btn-next" data-tip="Next step" data-key="&rarr;">Next &#9654;&#9654;</button>
-          <span class="counter" id="counter"></span>
+          <button id="btn-back" data-tip="One step back" data-key="&larr;"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg>Back</button>
+          <button id="btn-play" class="primary" data-tip="Play / pause" data-key="Space"><svg class="i play-icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="i pause-icon" aria-hidden="true"><use href="#i-pause"/></svg><span id="play-label">Play</span></button>
+          <button id="btn-next" data-tip="Next step" data-key="&rarr;"><span class="next-copy"><span class="next-main">Next</span><small id="next-name" class="next-name"></small></span><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button>
           <label class="speed" data-tip="Animation speed">Speed
-            <select id="speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+            <select id="speed" aria-label="Animation speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
           </label>
-          <button id="btn-auto" class="toggle" aria-pressed="true" data-tip="Play the steps of a section one after another" data-key="A"><span class="switch" aria-hidden="true"></span>Autoplay</button>
-          <button id="btn-view" data-tip="Back to the step's view" data-key="V">Reset view</button>
+          <button id="btn-auto" class="toggle" aria-label="Autoplay section" aria-pressed="true" data-tip="Play the steps of a section one after another" data-key="A"><span class="switch" aria-hidden="true"></span><span class="auto-label">Autoplay<span class="auto-section"> section</span></span></button>
+          <button id="btn-view" data-tip="Reset view" data-key="V" aria-label="Reset view"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg></button>
         </div>
       </nav>
     </section>

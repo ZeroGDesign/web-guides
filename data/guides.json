@@ -2,7 +2,7 @@
  {
   "guide": "fraks-v2",
   "title": "Fraks Flexarm v2",
-  "summary": "A spring balanced arm for your bench that keeps a soldering iron level wherever you move it. Printed parts, four 1515 extrusions and M3/M5 hardware.",
+  "summary": "Build a spring-balanced bench arm that keeps your soldering iron level as you move it.",
   "hero": "data/fraks-v2/hero.webp",
   "sections": 15,
   "steps": 40,
@@ -19,35 +19,35 @@
  {
   "guide": "nebula-255",
   "title": "ZeroG Nebula 255 frame",
-  "summary": "The ZeroG Nebula 255 3D printer frame: 22 extrusions joined with blind joints and T-nuts, built square on a flat table.",
+  "summary": "Build the compact Nebula with 650 mm uprights. Check each corner for square as you go.",
   "hero": "data/nebula-255/hero.webp",
-  "sections": 8,
-  "steps": 16,
+  "sections": 15,
+  "steps": 28,
   "facts": {
    "parts": {
     "printed": 0,
     "extrusions": 22,
     "hardware": 50,
-    "other": 0
+    "other": 139
    },
-   "tools": "3mm hex key, 1-2-3 block, tape measure"
+   "tools": "Soldering iron, 2mm, 3mm and 4mm hex keys"
   }
  },
  {
   "guide": "nebula-370",
   "title": "ZeroG Nebula 370 frame",
-  "summary": "The ZeroG Nebula 370 3D printer frame: 22 extrusions joined with blind joints and T-nuts, built square on a flat table.",
+  "summary": "Build the larger Nebula with 800 mm uprights. Sort the two top rail lengths before you start.",
   "hero": "data/nebula-370/hero.webp",
-  "sections": 8,
-  "steps": 16,
+  "sections": 15,
+  "steps": 29,
   "facts": {
    "parts": {
     "printed": 0,
     "extrusions": 22,
     "hardware": 50,
-    "other": 0
+    "other": 166
    },
-   "tools": "3mm hex key, 1-2-3 block, tape measure"
+   "tools": "Soldering iron, 2mm, 3mm and 4mm hex keys"
   }
  }
 ]
