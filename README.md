@@ -18,9 +18,9 @@ Every step of the build is an animation. Watch each part go in, step forward and
 the model with your mouse or finger to see it from any side. It works on desktop and on your phone, with no app
 to install.
 
-| [Fraks Flexarm v2](https://zerog.one/web-guides/?guide=fraks-v2) | [Nebula 255 frame](https://zerog.one/web-guides/?guide=nebula-255) | [Nebula 370 frame](https://zerog.one/web-guides/?guide=nebula-370) |
+| [Fraks](https://zerog.one/web-guides/?guide=fraks) | [Nebula 255 frame](https://zerog.one/web-guides/?guide=nebula-255) | [Nebula 370 frame](https://zerog.one/web-guides/?guide=nebula-370) |
 | :---: | :---: | :---: |
-| [![Fraks Flexarm v2](data/fraks-v2/hero.webp)](https://zerog.one/web-guides/?guide=fraks-v2) | [![Nebula 255 frame](data/nebula-255/hero.webp)](https://zerog.one/web-guides/?guide=nebula-255) | [![Nebula 370 frame](data/nebula-370/hero.webp)](https://zerog.one/web-guides/?guide=nebula-370) |
+| [![Fraks](data/fraks/hero.webp)](https://zerog.one/web-guides/?guide=fraks) | [![Nebula 255 frame](data/nebula-255/hero.webp)](https://zerog.one/web-guides/?guide=nebula-255) | [![Nebula 370 frame](data/nebula-370/hero.webp)](https://zerog.one/web-guides/?guide=nebula-370) |
 | A spring-balanced bench arm for your soldering iron | The compact Nebula frame, skirt included | The bigger Nebula frame, skirt included |
 
 ## How to use a guide

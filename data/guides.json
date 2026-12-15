@@ -1,9 +1,9 @@
 [
  {
-  "guide": "fraks-v2",
-  "title": "Fraks Flexarm v2",
+  "guide": "fraks",
+  "title": "Fraks",
   "summary": "Build a spring-balanced bench arm that keeps your soldering iron level as you move it.",
-  "hero": "data/fraks-v2/hero.webp",
+  "hero": "data/fraks/hero.webp",
   "sections": 15,
   "steps": 40,
   "facts": {
