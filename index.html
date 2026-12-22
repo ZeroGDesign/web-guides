@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#1a1c21" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png" />
   <link rel="icon" href="./zerog.svg" sizes="any" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Assembly guide</title>
-  <script type="module" crossorigin src="./assets/index-Bg41ss54.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/look-CibNQXc4.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-XcTOMP1H.css">
+  <!-- dark by default: hidden until src/theme.js has set the colours, so there is no white flash -->
+  <script>try { if (localStorage.getItem('guide-theme') !== 'light') document.documentElement.classList.add('dark'); } catch { document.documentElement.classList.add('dark'); }</script>
+  <style>html.dark{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#1a1c21}html:not(.themed) body{visibility:hidden}</style>
+  <script type="module" crossorigin src="./assets/index-C7xqPXSb.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-YeEkRriD.css">
 </head>
 <body>
   <!-- drawn icons: the contents menu, the sub-steps, the home page -->
@@ -32,10 +34,19 @@
         <img src="./zerog.svg" alt="ZeroG" width="60" height="60">
         <div>
           <div class="home-eyebrow">3D assembly guides</div>
-          <h1>Choose your build</h1>
+          <h1 id="home-title">Choose your build</h1>
         </div>
       </div>
-      <p>Rotate the model, replay each step and pick up where you left off in this browser.</p>
+      <fieldset class="modes" id="home-modes">
+        <legend>How do you want to build?</legend>
+        <label><input type="radio" name="mode" value="simple"><b>Simple</b><span>Fast. Scroll through it all, then build.</span></label>
+        <label><input type="radio" name="mode" value="detailed"><b>Build along</b><span>Follow each step while you build.</span></label>
+      </fieldset>
+    </div>
+    <!-- first visit: only this question; the guides come after it -->
+    <div class="home-choose" id="home-choose" hidden>
+      <button type="button" value="simple"><small>Fast</small><b>Simple</b><span>Scroll through the whole build to take it in, then start building. Each step is one short clip.</span></button>
+      <button type="button" value="detailed"><small>Step by step</small><b>Build along</b><span>Keep it open next to you and build along. Every step is shown in full, with close-ups.</span></button>
     </div>
     <div class="home-cards" id="home-cards"></div>
   </section>
